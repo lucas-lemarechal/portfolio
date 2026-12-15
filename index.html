@@ -226,8 +226,10 @@ td.ip{font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="page" id="p-bilan">
  <div class="band">
   <h2>Bilan</h2>
-  <div class="grid3">
-   <div class="card"><h3>Appris</h3><ul><li>Lab Proxmox à deux nœuds</li><li>Stockage partagé NFS</li><li>OpenMediaVault, SMB (Samba), droits</li><li><code>net use</code> sous Windows</li><li>Supervision Zabbix</li></ul></div>
+  <style>.outils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.oc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.oc h3{font-size:17px;margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:15px;padding:5px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:900px){.outils{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.outils,.grid2{grid-template-columns:minmax(0,1fr)}}</style>
+  <h3 style="margin-top:22px">Outils et notions</h3>
+  <div class="outils"><div class="oc"><h3>Accès à distance</h3><div class="chips"><span>Tunnels SSH</span><span>TurboVNC</span><span>Cockpit</span></div></div><div class="oc"><h3>Partage et stockage</h3><div class="chips"><span>OpenMediaVault</span><span>NFS</span><span>CIFS</span><span>SSHFS</span></div></div><div class="oc"><h3>Automatisation</h3><div class="chips"><span>crontab</span><span>Mail automatique</span></div></div><div class="oc"><h3>Sécurité</h3><div class="chips"><span>UFW</span></div></div></div>
+  <div class="grid3 grid2">
    <div class="card"><h3>Difficultés</h3><ul><li>DHCP absent à l'installation → IP manuelle</li><li>Zabbix pas joignable directement → tunnel SSH</li><li>Comprendre un réseau déjà en place</li></ul></div>
    <div class="card"><h3>Suite</h3><ul><li>Finaliser le partage NFS</li><li>Superviser PX1 et PX2 dans Zabbix</li></ul></div>
   </div>
