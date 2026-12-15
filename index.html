@@ -114,14 +114,14 @@ section.page{display:none;animation:in .35s ease}section.page.on{display:block}
      <line x1="100" y1="48" x2="100" y2="104" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4"/>
      <line x1="100" y1="166" x2="100" y2="222" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4"/>
      <rect x="20" y="104" width="160" height="62" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5"/>
-     <text x="100" y="131" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Client</text>
-     <text x="100" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Windows 11</text>
+     <text x="100" y="131" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">Client Windows 11</text>
+     <text x="100" y="151" text-anchor="middle" font-size="13" fill="#555">VM 104 · PX2</text>
      <line x1="180" y1="135" x2="336" y2="135" stroke="#333" stroke-width="1.5" marker-end="url(#aA)"/>
      <text x="258" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2D3D">SMB</text>
      <text x="258" y="155" text-anchor="middle" font-size="13" fill="#555" font-family="Consolas,monospace">net use Z:</text>
      <rect x="338" y="98" width="200" height="74" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.5"/>
      <text x="438" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2D3D">OpenMediaVault</text>
-     <text x="438" y="150" text-anchor="middle" font-size="13" fill="#555">Samba · VM sur PX2</text>
+     <text x="438" y="150" text-anchor="middle" font-size="13" fill="#555">Samba · VM 112 · PX2</text>
      <line x1="438" y1="172" x2="438" y2="198" stroke="#333" stroke-width="1.5"/>
      <path d="M393 206a45 8 0 0 1 90 0v40a45 8 0 0 1-90 0z" fill="#fff" stroke="#666" stroke-width="1.5"/>
      <path d="M393 206a45 8 0 0 0 90 0" fill="none" stroke="#666" stroke-width="1.5"/>
@@ -147,7 +147,7 @@ section.page{display:none;animation:in .35s ease}section.page.on{display:block}
      <text x="367" y="42" text-anchor="middle" font-size="12" fill="#555">web</text>
      <rect x="398" y="24" width="148" height="56" rx="6" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5"/>
      <text x="472" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2D3D">VM Zabbix</text>
-     <text x="472" y="68" text-anchor="middle" font-size="12" fill="#555">Debian 12 · PX1</text>
+     <text x="472" y="68" text-anchor="middle" font-size="12" fill="#555">VM 111 · PX1</text>
      <path d="M144 152L196 214" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#aB)"/>
      <text x="160" y="200" text-anchor="end" font-size="13" font-weight="700" fill="#1F2D3D">TurboVNC</text>
      <rect x="198" y="190" width="140" height="56" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5"/>
@@ -213,17 +213,9 @@ td.ip{font-variant-numeric:tabular-nums;white-space:nowrap}
     <tr><td>Réseau du lab (SW140)</td><td class="ip">192.168.140.0/24</td><td class="ip">192.168.140.254</td><td>VM du lab · 254 adresses (140.1 → 140.254)</td></tr>
    </tbody>
   </table></div>
-  <h3 style="margin-top:36px">Services du lab</h3>
-  <div class="scroll"><table>
-   <thead><tr><th>Service</th><th>Où</th><th>Rôle</th></tr></thead>
-   <tbody>
-    <tr><td>Zabbix 7.0</td><td>VM Debian 12 · PX1</td><td>Supervision</td></tr>
-    <tr><td>OpenMediaVault</td><td>VM · PX2</td><td>NAS · SMB (Samba), NFS en test</td></tr>
-    <tr><td>Client Windows 11</td><td>VM · PX2</td><td>Tests d'accès · <code>net use</code></td></tr>
-    <tr><td>DHCP</td><td>VM · PX2</td><td>Adresses des VM</td></tr>
-    <tr><td>VMNAT</td><td>VM · PX2</td><td>Passerelle lab ↔ réseau privé</td></tr>
-   </tbody>
-  </table></div>
+  <h3 style="margin-top:36px">Les VM du lab</h3>
+  <style>.vmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:12px}.vmt td b{font-weight:500}@media(max-width:820px){.vmg{grid-template-columns:minmax(0,1fr)}}</style>
+  <div class="vmg"><div><h3 style="font-size:18px;margin-bottom:4px">PX1 · 7 VM</h3><div class="scroll"><table class="vmt"><thead><tr><th>ID</th><th>VM</th><th>Rôle</th></tr></thead><tbody><tr><td class="ip">100</td><td><b>livecd</b></td><td>Démarrage sur image live</td></tr><tr><td class="ip">101</td><td><b>node06</b></td><td>Nœud du cluster de calcul</td></tr><tr><td class="ip">102</td><td><b>node05</b></td><td>Nœud du cluster de calcul</td></tr><tr><td class="ip">103</td><td><b>node04</b></td><td>Nœud du cluster de calcul</td></tr><tr><td class="ip">109</td><td><b>node02</b></td><td>Nœud du cluster de calcul</td></tr><tr><td class="ip">110</td><td><b>node03</b></td><td>Nœud du cluster de calcul</td></tr><tr><td class="ip">111</td><td><b>zabbix</b></td><td>Supervision · Zabbix 7.0, Debian 12</td></tr></tbody></table></div></div><div><h3 style="font-size:18px;margin-bottom:4px">PX2 · 6 VM</h3><div class="scroll"><table class="vmt"><thead><tr><th>ID</th><th>VM</th><th>Rôle</th></tr></thead><tbody><tr><td class="ip">104</td><td><b>windowsclient</b></td><td>Client Windows 11 · tests SMB, <code>net use</code></td></tr><tr><td class="ip">105</td><td><b>VMNAT</b></td><td>Passerelle NAT lab ↔ réseau privé</td></tr><tr><td class="ip">106</td><td><b>node01</b></td><td>Nœud du cluster de calcul</td></tr><tr><td class="ip">107</td><td><b>node07</b></td><td>Nœud du cluster de calcul</td></tr><tr><td class="ip">108</td><td><b>vmdhcp</b></td><td>Serveur DHCP du lab</td></tr><tr><td class="ip">112</td><td><b>openmediavault</b></td><td>NAS · SMB (Samba), NFS en test</td></tr></tbody></table></div></div></div>
  </div>
 </section>
 <div class="pop" id="pop" aria-live="polite"><button id="popX" aria-label="Fermer">×</button><div id="popC"></div></div>
@@ -306,14 +298,14 @@ const INFO={
  c11:["Synology THYM","NAS","Datastore NFS partagé par PX1 et PX2."],
  c13:["GW privé GIPSI","192.168.100.254","Passerelle du réseau privé de l'équipe."],
  c16:["Switch privé","192.168.100.0/24","Réseau privé : hyperviseurs, NAS, VMNAT."],
- c22:["PX1","Proxmox VE · 192.168.100.109","Hyperviseur. Stockage local + datastore NFS. Héberge la VM Zabbix."],
+ c22:["PX1","Proxmox VE · 192.168.100.109","Hyperviseur, 7 VM : livecd (100), node02 à node06, zabbix (111)."],
  c23:["Local datastore","","Disques de VM stockés sur le serveur lui-même."],
- c25:["PX2","Proxmox VE · 192.168.100.110","Hyperviseur. Héberge OpenMediaVault, la VM DHCP et la VMNAT."],
+ c25:["PX2","Proxmox VE · 192.168.100.110","Hyperviseur, 6 VM : windowsclient (104), VMNAT (105), node01, node07, vmdhcp (108), openmediavault (112)."],
  c26:["Local datastore","","Disques de VM stockés sur le serveur lui-même."],
- c31:["VM Livecd","","VM qui démarre sur une image live, sans installation."],
- c32:["VMNAT","GW 192.168.140.254/24","Passerelle NAT entre le lab et le réseau privé."],
+ c31:["VM Livecd","VM 100 · PX1","VM qui démarre sur une image live, sans installation."],
+ c32:["VMNAT","VM 105 · PX2 · GW 192.168.140.254/24","Passerelle NAT entre le lab et le réseau privé."],
  c34:["SW140","switch virtuel · 192.168.140.0/24","Switch virtuel où sont branchées les VM du lab."],
- c55:["VM Zabbix","supervision · Debian 12","Zabbix 7.0. Interface web atteinte par tunnel SSH."]
+ c55:["VM Zabbix","VM 111 · PX1 · Debian 12","Zabbix 7.0. Interface web atteinte par tunnel SSH."]
 };
 const strip=s=>{const d=document.createElement('div');d.innerHTML=s;return d.textContent.trim()};
 function infoFor(it){
