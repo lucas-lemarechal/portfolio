@@ -35,7 +35,7 @@ section.page{display:none;animation:in .35s ease}section.page.on{display:block}
 <header>
   <div class="who">Lucas Lemarechal<span>BTS SIO option SISR · 2e année</span></div>
   <nav class="tabs" id="tabs">
-    <a href="#accueil">Accueil</a><a href="#stage">Le stage</a><a href="#infra">L'infrastructure</a><a href="#bilan">Bilan</a>
+    <a href="#accueil">Accueil</a><a href="#stage">Le stage</a><a href="#infra">L'infrastructure</a><a href="#livecd">Live CD</a><a href="#competences">Compétences</a><a href="#bilan">Bilan</a>
   </nav>
 </header>
 
@@ -238,6 +238,113 @@ td.ip{font-variant-numeric:tabular-nums;white-space:nowrap}
 </script>
 
 <style>
+.intro{font-size:18px;color:var(--mut);margin-top:12px;max-width:72ch}
+.mc ul{margin:0;padding-left:18px;font-size:15px}.mc li{margin-bottom:8px}.mc li b{font-weight:500}
+.cmdl u{color:#8b9099;text-decoration:none}
+.files{margin:0;font-size:14px}.files td{vertical-align:top;padding:8px 10px}.files td:first-child{white-space:nowrap}.files code{white-space:normal;word-break:break-all}.files td:first-child code{white-space:nowrap;word-break:normal}.files .mut{font-size:13px}
+.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.disk-lbl{font-size:13px;color:var(--mut);margin:0 0 6px}.disk-lbl+.disk{margin-bottom:14px}
+.disk{display:flex;height:40px;border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:14px;font-weight:500}
+.disk span{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;color:#1F2D3D}
+.d-win{background:#DAE8FC}.d-mint{background:#D5E8D4;border-left:2px solid #82B366}
+.steps{margin:0;padding-left:20px;font-size:15px}.steps li{margin-bottom:8px}
+.pr{display:flex;flex-direction:column;gap:6px;font-size:15px}.pr b{font-weight:500}
+.cron{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.8fr);gap:6px;text-align:center}
+.cron div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 4px}
+.cron b{display:block;font:600 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.cron span{font-size:12px;color:var(--mut)}
+@media(max-width:820px){.dual{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cron{grid-template-columns:repeat(3,minmax(0,1fr))}.cron .cmd{grid-column:span 3}}
+</style>
+<section class="page" id="p-livecd">
+ <div class="band">
+  <h2>Le live CD</h2>
+  <p class="intro">Un live CD démarre un Linux complet depuis une image (ISO ou clé USB), sans rien installer. Le disque de la machine n'est pas utilisé pendant ce temps : on peut le partitionner, le réparer ou récupérer l'accès à un compte.</p>
+  <div class="ctx"><span><b>Au stage</b> · VM 100 « livecd » sur PX1</span><span><b>Chez moi</b> · clé live Linux Mint</span></div>
+  <div class="duo">
+   <div class="mc">
+    <h3>Partitionner un disque</h3>
+    <p class="sub">Depuis le live CD, aucune partition du disque n'est montée : on peut en créer, en redimensionner ou en supprimer sans toucher à un système en marche.</p>
+    <pre class="cmdl"><i>lsblk</i>   <u># voir les disques et leurs partitions</u></pre>
+   </div>
+   <div class="mc">
+    <h3>Retrouver l'accès à un compte</h3>
+    <p class="sub">Les comptes sont dans <code>/etc/passwd</code>, les mots de passe dans <code>/etc/shadow</code>. Ils y sont stockés sous forme d'empreinte (hash) : on ne peut pas les relire, mais on peut en définir un nouveau.</p>
+    <div class="scroll"><table class="files"><tbody>
+     <tr><td><code>/etc/passwd</code></td><td><code>utilisateur:x:1000:1000::/home/utilisateur:/bin/bash</code><br><span class="mut">le <b>x</b> veut dire : mot de passe rangé dans shadow</span></td></tr>
+     <tr><td><code>/etc/shadow</code></td><td><code>utilisateur:$6$sel$empreinte:20000:0:99999:7:::</code><br><span class="mut"><b>$6$</b> = empreinte SHA-512, on ne peut pas la relire</span></td></tr>
+    </tbody></table></div>
+    <pre class="cmdl"><i>sudo mount</i> /dev/sda2 /mnt   <u># partition du système</u>
+<i>sudo chroot</i> /mnt           <u># entrer dans le système</u>
+<i>passwd</i> utilisateur         <u># nouveau mot de passe</u></pre>
+   </div>
+  </div>
+  <div class="mc" style="margin-top:18px">
+   <h3>Chez moi : dual boot Windows + Linux Mint</h3>
+   <p class="sub">J'ai refait du partitionnement sur mon PC pour installer Linux Mint à côté de Windows. Le live CD de Linux Mint donne directement accès à <b>GParted</b> : une interface graphique, plus simple à utiliser que les commandes.</p>
+   <div class="dual">
+    <div>
+     <div class="disk-lbl">Avant</div>
+     <div class="disk"><span class="d-win" style="flex:1">Windows</span></div>
+     <div class="disk-lbl">Après</div>
+     <div class="disk"><span class="d-win" style="flex:3">Windows (réduite)</span><span class="d-mint" style="flex:2">Linux Mint</span></div>
+    </div>
+    <ol class="steps">
+     <li>Démarrer sur la clé live Linux Mint</li>
+     <li>Ouvrir GParted et réduire la partition Windows</li>
+     <li>Installer Linux Mint dans l'espace libéré</li>
+     <li>Au démarrage, choisir Windows ou Linux Mint (menu GRUB)</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="p-competences">
+ <div class="band">
+  <h2>Compétences mobilisées</h2>
+  <p class="intro">Les outils et notions que j'ai utilisés pendant le stage, regroupés par thème.</p>
+  <div class="duo">
+   <div class="mc">
+    <h3>Accès à distance en interface graphique</h3>
+    <ul>
+     <li><b>TurboVNC</b> · bureau à distance : j'affiche et j'utilise l'écran des VM du lab depuis mon poste</li>
+     <li><b>Cockpit</b> · administrer un serveur Linux depuis un navigateur : services, journaux, stockage, terminal (port 9090)</li>
+    </ul>
+   </div>
+   <div class="mc">
+    <h3>Tunnels SSH</h3>
+    <ul>
+     <li><b>ssh -L</b> · fait passer un seul port dans SSH, par exemple l'interface web de Zabbix</li>
+     <li><b>sshuttle</b> · fait passer tout un réseau dans SSH, comme un VPN léger, sans rien installer sur le serveur (SSH et Python suffisent)</li>
+    </ul>
+    <pre class="cmdl"><i>sshuttle</i> -r UTILISATEUR@IP_PASSERELLE 192.168.140.0/24</pre>
+   </div>
+   <div class="mc">
+    <h3>Partage et protocoles d'accès</h3>
+    <div class="pr"><div><b>SMB / CIFS</b> · partage Windows, serveur OpenMediaVault</div><pre class="cmdl"><i>net use</i> Z: \\IP_DU_NAS\PARTAGE</pre></div>
+    <div class="pr"><div><b>NFS</b> · partage Linux, datastores Proxmox</div><pre class="cmdl"><i>mount</i> -t nfs IP_DU_NAS:/partage /mnt</pre></div>
+    <div class="pr"><div><b>SSHFS</b> · monter un dossier distant à travers SSH</div><pre class="cmdl"><i>sshfs</i> UTILISATEUR@IP_SERVEUR:/dossier ~/distant</pre></div>
+   </div>
+   <div class="mc">
+    <h3>Scripts et automatisation</h3>
+    <p class="sub">La crontab lance un script à heure fixe, sans intervention. Le script peut envoyer un mail automatique avec le résultat.</p>
+    <div class="cron"><div><b>0</b><span>minute</span></div><div><b>8</b><span>heure</span></div><div><b>*</b><span>jour</span></div><div><b>*</b><span>mois</span></div><div><b>1-5</b><span>jour sem.</span></div><div class="cmd"><b>script.sh</b><span>commande</span></div></div>
+    <p class="sub">Exemple : du lundi au vendredi à 8 h 00.</p>
+    <pre class="cmdl"><i>crontab -e</i>   <u># modifier les tâches planifiées</u>
+<i>crontab -l</i>   <u># les lister</u></pre>
+   </div>
+  </div>
+  <div class="comp">
+   <h3>Compétences du référentiel BTS SIO</h3>
+   <div class="row"><b><em class="blc">Bloc 1</em>Gérer le patrimoine informatique</b><span>Schéma du réseau et du lab</span></div>
+   <div class="row"><b><em class="blc">Bloc 1</em>Mettre à disposition des utilisateurs un service informatique</b><span>Serveur de fichiers OMV, supervision Zabbix</span></div>
+   <div class="row"><b><em class="blc">Bloc 2</em>Installer, tester et déployer une solution d'infrastructure réseau</b><span>VM Debian, OMV, Windows 11 · tests d'accès</span></div>
+   <div class="row"><b><em class="blc">Bloc 2</em>Exploiter, dépanner et superviser une solution d'infrastructure réseau</b><span>DHCP, SSH, TurboVNC, Zabbix</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .grid3 ul{margin:10px 0 0;padding-left:18px;font-size:15px}.grid3 li{margin-bottom:6px}
 .comp{margin-top:34px}
@@ -250,18 +357,11 @@ td.ip{font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="page" id="p-bilan">
  <div class="band">
   <h2>Bilan</h2>
-  <style>.outils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.oc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.oc h3{font-size:17px;margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:15px;padding:5px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:900px){.outils{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.outils,.grid2{grid-template-columns:minmax(0,1fr)}}</style>
+  <style>.outils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.oc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.oc h3{font-size:17px;margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:15px;padding:5px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:900px){.outils{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.outils,.grid2{grid-template-columns:minmax(0,1fr)}}</style>
   <h3 style="margin-top:22px">Outils et notions</h3>
-  <div class="outils"><div class="oc"><h3>Accès à distance</h3><div class="chips"><span>Tunnels SSH</span><span>TurboVNC</span><span>Cockpit</span></div></div><div class="oc"><h3>Partage et stockage</h3><div class="chips"><span>OpenMediaVault</span><span>NFS</span><span>CIFS</span><span>SSHFS</span></div></div><div class="oc"><h3>Automatisation</h3><div class="chips"><span>crontab</span><span>Mail automatique</span></div></div></div>
+  <div class="outils"><div class="oc"><h3>Accès à distance</h3><div class="chips"><span>Tunnels SSH</span><span>sshuttle</span><span>TurboVNC</span><span>Cockpit</span></div></div><div class="oc"><h3>Partage et stockage</h3><div class="chips"><span>OpenMediaVault</span><span>NFS</span><span>CIFS</span><span>SSHFS</span></div></div><div class="oc"><h3>Automatisation</h3><div class="chips"><span>crontab</span><span>Mail automatique</span></div></div><div class="oc"><h3>Live CD</h3><div class="chips"><span>GParted</span><span>/etc/passwd</span><span>/etc/shadow</span></div></div></div>
   <div class="grid3" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><h3>Difficultés</h3><ul><li>DHCP absent à l'installation → IP manuelle</li><li>Zabbix pas joignable directement → tunnel SSH</li><li>Comprendre un réseau déjà en place</li></ul></div>
-  </div>
-  <div class="comp">
-   <h3>Compétences mobilisées</h3>
-   <div class="row"><b><em class="blc">Bloc 1</em>Gérer le patrimoine informatique</b><span>Schéma du réseau et du lab</span></div>
-   <div class="row"><b><em class="blc">Bloc 1</em>Mettre à disposition des utilisateurs un service informatique</b><span>Serveur de fichiers OMV, supervision Zabbix</span></div>
-   <div class="row"><b><em class="blc">Bloc 2</em>Installer, tester et déployer une solution d'infrastructure réseau</b><span>VM Debian, OMV, Windows 11 · tests d'accès</span></div>
-   <div class="row"><b><em class="blc">Bloc 2</em>Exploiter, dépanner et superviser une solution d'infrastructure réseau</b><span>DHCP, SSH, TurboVNC, Zabbix</span></div>
   </div>
   <div class="end"><h3>Merci de votre attention</h3><span>Place aux questions</span></div>
  </div>
@@ -273,34 +373,34 @@ td.ip{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ruler button:disabled{opacity:.4;cursor:default}
 .scale{position:relative;height:44px}
 .scale .ticks{position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,var(--mut) 0 1px,transparent 1px 2.5%);opacity:.5}
-.scale .lbls{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--mut);text-align:center}
-.scale .lbls a{color:inherit;text-decoration:none}
+.scale .lbls{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);font-size:13px;color:var(--mut);text-align:center}
+.scale .lbls a{color:inherit;text-decoration:none;white-space:nowrap}
 .scale .lbls a.on{color:var(--ink);font-weight:700}
 .needle{position:absolute;top:0;width:3px;height:22px;background:var(--acc);border-radius:2px;transition:left .35s ease;transform:translateX(-50%)}
-@media(max-width:600px){.ruler button{padding:0 10px}.scale .lbls{font-size:12px}}
+@media(max-width:600px){.ruler button{padding:0 10px}.scale .lbls{font-size:12px}.scale .lbls a:not(.on){visibility:hidden}}
 </style>
 <div class="ruler">
  <button id="prev" aria-label="Page précédente">←</button>
  <div class="scale"><div class="ticks"></div><div class="needle" id="needle"></div>
-  <div class="lbls" id="lbls"><a href="#accueil">Accueil</a><a href="#stage">Stage</a><a href="#infra">Infra</a><a href="#bilan">Bilan</a></div></div>
+  <div class="lbls" id="lbls"><a href="#accueil">Accueil</a><a href="#stage">Stage</a><a href="#infra">Infra</a><a href="#livecd">Live CD</a><a href="#competences">Compét.</a><a href="#bilan">Bilan</a></div></div>
  <button id="next" aria-label="Page suivante">→</button>
 </div>
 
 <script>
 {
-const pages=['accueil','stage','infra','bilan'];
+const pages=['accueil','stage','infra','livecd','competences','bilan'];
 function show(){
   let h=location.hash.slice(1);if(!pages.includes(h))h='accueil';
   const i=pages.indexOf(h);
   pages.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===h));
   document.querySelectorAll('#tabs a').forEach((a,k)=>{if(k===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.querySelectorAll('#lbls a').forEach((a,k)=>a.classList.toggle('on',k===i));
-  document.getElementById('needle').style.left=(12.5+25*i)+'%';
-  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===3;
+  document.getElementById('needle').style.left=(100*(i+.5)/pages.length)+'%';
+  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===pages.length-1;
   if(h!=='infra')closePop();
   window.scrollTo(0,0);
 }
-const go=d=>{let i=pages.indexOf(location.hash.slice(1));if(i<0)i=0;location.hash=pages[Math.max(0,Math.min(3,i+d))]};
+const go=d=>{let i=pages.indexOf(location.hash.slice(1));if(i<0)i=0;location.hash=pages[Math.max(0,Math.min(pages.length-1,i+d))]};
 document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
 addEventListener('hashchange',show);
 
