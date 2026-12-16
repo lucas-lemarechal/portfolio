@@ -99,9 +99,31 @@ section.page{display:none;animation:in .35s ease}section.page.on{display:block}
 <section class="page" id="p-stage">
  <div class="band">
   <h2>Le stage</h2>
-  <div class="ctx"><span><b>Neurospin</b> · centre de neuroimagerie du CEA (IRM)</span><span><b>Équipe GIPSI</b> · DRF / Institut Joliot</span></div>
+  <style>.ctx a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}.org{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:26px}.org .card p{font-size:15px;margin:10px 0 0}.org ul{margin:10px 0 0;padding-left:18px;font-size:15px}.org li{margin-bottom:6px}.org li b{font-weight:500}.real{margin-top:36px}@media(max-width:900px){.org{grid-template-columns:minmax(0,1fr)}}</style>
+  <div class="ctx"><span><b>CEA Paris-Saclay</b> · <a href="https://joliot.cea.fr/" target="_blank" rel="noopener">Institut Frédéric Joliot</a>, environ 740 personnes</span><span><b><a href="https://joliot.cea.fr/drf/joliot/recherche/neurospin" target="_blank" rel="noopener">Neurospin</a></b> · recherche en imagerie cérébrale</span><span><b>Tuteur</b> · Jean-Marc Le Failler, ingénieur système et réseau</span></div>
 
-  <div class="duo">
+  <div class="org">
+   <div class="card">
+    <h3>Le GIPSI</h3>
+    <p class="mut">Groupe Informatique Pour les Scientifiques d'Île-de-France : le support en informatique scientifique pour les chercheurs de l'Institut Joliot, basé à Neurospin.</p>
+    <ul>
+     <li><b>Infrastructure</b> · serveurs et cluster HPC, 2 Po de stockage de données scientifiques, VM Proxmox, robotiques de bandes pour les sauvegardes</li>
+     <li><b>Développement</b> · applications pour les chercheurs, assistance et expertise technique</li>
+     <li><b>Collaboration</b> · outils ouverts sur Internet</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Mes missions</h3>
+    <ul>
+     <li>Supervision de tous les serveurs</li>
+     <li>Gestion des utilisateurs du cluster HPC</li>
+     <li>Mise en place d'une nouvelle plateforme de virtualisation pour des POC (Proof of Concept)</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3 class="real">Réalisations</h3>
+  <div class="duo" style="margin-top:14px">
    <div class="mc">
     <h3>Serveur de fichiers OpenMediaVault</h3>
     <p class="sub">Partage SMB avec des droits par utilisateur, testé depuis un client Windows 11.</p>
